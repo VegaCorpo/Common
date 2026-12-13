@@ -1,0 +1,39 @@
+name: Check Version
+
+on:
+  workflow_call:
+
+jobs:
+    check-version:
+        if: github.event_name == 'pull_request'
+        runs-on: ubuntu-latest
+        name: Check module version bump
+        steps:
+          - name: Checkout Branch
+            uses: actions/checkout@v4
+            with:
+                fetch-depth: 0
+
+          - name: Compare with the base branch
+            env:
+              BASE_REF: ${{ github.base_ref }}
+            run: |
+                changed=$(git diff --name-only "origin/$BASE_REF...HEAD" | grep -vE '^(\.github/|docs/)|\.md$' || true)
+                if [ -z "$changed" ]; then
+                    echo "::notice title=Version::Only CI or documentation files changed, no version bump required"
+                    exit 0
+                fi
+
+                get() { grep -oP 'project\([^)]*VERSION\s+\K[0-9]+\.[0-9]+\.[0-9]+' || true; }
+                new=$(get < CMakeLists.txt)
+                old=$(git show "origin/$BASE_REF:CMakeLists.txt" 2>/dev/null | get) || true
+
+                if [ -z "$new" ]; then
+                    echo "::error file=CMakeLists.txt,title=Version::No VERSION in project()"
+                    exit 1
+                fi
+                if [ "$new" = "$old" ] || [ "$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n 1)" != "$new" ]; then
+                    echo "::error file=CMakeLists.txt,title=Version::Bump the version in project(): base ${old:-none}, PR $new"
+                    exit 1
+                fi
+                echo "::notice title=Version::Version bumped from ${old:-none} to $new"
