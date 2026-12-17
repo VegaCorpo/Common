@@ -26,12 +26,11 @@ namespace common {
 
             virtual void render() = 0;
 
-            // Get all the specificDataUI
-            virtual const SpecificDataUI &publishDataUi() = 0;
-
             [[nodiscard]] virtual std::vector<common::UICommand> pollCommands() = 0;
 
             virtual void syncSimulation(const common::PublishedDataCore &simulation) = 0;
+
+            virtual void syncRender(const common::PublishedDataRender &render) = 0;
 
             virtual void updateBodies(const common::SpecificDataUI &bodies) = 0;
     };

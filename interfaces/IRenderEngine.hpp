@@ -4,6 +4,7 @@
 #include <queue>
 #include "interfaces/IModule.hpp"
 #include "types/RenderDataBuffer.hpp"
+#include "types/RenderCommand.hpp"
 #include "types/types.hpp"
 #include "types/World.hpp"
 
@@ -53,12 +54,9 @@ namespace common {
              */
             virtual void syncIn(const common::WorldState& world) = 0;
 
-            /**
-             * @brief sync the UI data with the rendering engine
-             *
-             * @param data the latest UI data (camera focused entity, ...)
-             */
-            virtual void syncUIData(const common::SpecificDataUI& data) = 0;
+            virtual void handleCommand(const common::RenderCommand& command) = 0;
+
+            [[nodiscard]] virtual const common::PublishedDataRender& publishDataRender() const = 0;
 
             virtual void handleActions(std::queue<common::InputAction>& actions) = 0;
 

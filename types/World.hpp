@@ -53,8 +53,6 @@ namespace common {
             std::vector<common::components::Name> names;
             std::vector<common::components::Mass> masses;
 
-            size_t camFocusEnt = SIZE_MAX; // SIZE_MAX: no entity followed
-
             bool isEditMode = false;
 
             std::optional<common::EntitySpawnRequest> entityAsked;
@@ -67,6 +65,6 @@ namespace common {
 
     struct PublishedDataRender {
             std::optional<std::vector<common::DisplayOption>> displayOptions;
-    }; // size 32 B fixed + (96 B + 80 B by param) by option
-       // min: 32 B (nullopt or o = 0) | max: 32 + (96 + 80 * p) * o B
+            std::optional<std::size_t> followedBody;
+    };
 } // namespace common
