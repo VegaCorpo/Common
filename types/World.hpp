@@ -6,6 +6,7 @@
 #include <vector>
 #include "components/acceleration.hpp"
 #include "components/angularVelocity.hpp"
+#include "components/clockDelay.hpp"
 #include "components/mass.hpp"
 #include "components/name.hpp"
 #include "components/orientation.hpp"
@@ -26,7 +27,8 @@ namespace common {
             std::vector<common::components::Radius> radius;
             std::vector<bool> collided;
             std::vector<common::components::Orientation> orientations;
-    }; // size 80 B by entity
+            std::vector<common::components::ClockDelay> clockDelays;
+    };
 
     struct SpecificDataPhysics {
             std::vector<size_t> entitiesId;
