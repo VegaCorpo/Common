@@ -1,9 +1,9 @@
 #pragma once
 
 #include <functional>
-#include <queue>
-#include <types/BodyEdit.hpp>
+#include <types/UICommand.hpp>
 #include <types/World.hpp>
+#include <vector>
 
 #include "interfaces/IModule.hpp"
 #include "types/RenderDataBuffer.hpp"
@@ -29,7 +29,9 @@ namespace common {
             // Get all the specificDataUI
             virtual const SpecificDataUI &publishDataUi() = 0;
 
-            virtual std::queue<common::BodyEdit> pollEdits() = 0;
+            [[nodiscard]] virtual std::vector<common::UICommand> pollCommands() = 0;
+
+            virtual void syncSimulation(const common::PublishedDataCore &simulation) = 0;
 
             virtual void updateBodies(const common::SpecificDataUI &bodies) = 0;
     };
