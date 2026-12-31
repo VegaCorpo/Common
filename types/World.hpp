@@ -55,6 +55,7 @@ namespace common {
             std::vector<common::components::Name> names;
             std::vector<common::components::Mass> masses;
 
+            double timeScale;
             size_t camFocusEnt = SIZE_MAX; // SIZE_MAX: no entity followed
 
     }; // size 272 B fixed (incl. 176 B optional) + 66 B by entity
